@@ -1,0 +1,21 @@
+{
+  "_note": "Fictional clients and example prices for the demo. Not any provider's real price list.",
+  "prices": {
+    "small-model": {"input_per_1k": 0.0005, "output_per_1k": 0.0015},
+    "large-model": {"input_per_1k": 0.005, "output_per_1k": 0.015}
+  },
+  "clients": {
+    "demo-key-northside-dental": {
+      "name": "Northside Dental",
+      "markup": 0.30,
+      "monthly_budget_usd": 25.0,
+      "models": ["small-model"]
+    },
+    "demo-key-harbor-accounting": {
+      "name": "Harbor Accounting",
+      "markup": 0.20,
+      "monthly_budget_usd": 0.0001,
+      "models": ["small-model", "large-model"]
+    }
+  }
+}

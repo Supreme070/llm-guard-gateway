@@ -1,0 +1,18 @@
+# docker compose up  -> gateway on :8000 in front of a mock model (no GPU or key needed).
+# To use a real model, set UPSTREAM_URL to any OpenAI-compatible server, e.g. vLLM:
+#   UPSTREAM_URL=http://host.docker.internal:8001/v1 docker compose up gateway
+services:
+  gateway:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      UPSTREAM_URL: ${UPSTREAM_URL:-http://mock:8001/v1}
+      UPSTREAM_API_KEY: ${UPSTREAM_API_KEY:-}
+      CLIENTS_FILE: ${CLIENTS_FILE:-}   # e.g. examples/clients.json for client mode
+    volumes: ["audit:/data"]
+    depends_on: [mock]
+  mock:
+    build: .
+    command: ["uvicorn", "mock_upstream.app:app", "--host", "0.0.0.0", "--port", "8001"]
+volumes:
+  audit:
